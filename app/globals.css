@@ -1363,10 +1363,6 @@ html.mobile-menu-open body {
   gap: 22px;
 }
 
-.location-site {
-  min-width: 0;
-}
-
 .hours-card,
 .address-card,
 .map-wrap {
@@ -1375,9 +1371,12 @@ html.mobile-menu-open body {
   overflow: hidden;
 }
 
+.hours-card {
+  min-height: 510px;
+}
+
 .hours-card,
 .address-card {
-  min-height: 510px;
   padding: 34px 28px;
 }
 
@@ -1525,7 +1524,6 @@ html.mobile-menu-open body {
 
 .map-wrap {
   background: var(--white);
-  margin-top: 22px;
   min-height: 420px;
   position: relative;
 }
@@ -1533,7 +1531,8 @@ html.mobile-menu-open body {
 .map-wrap iframe {
   border: 0;
   height: 100%;
-  min-height: 420px;
+  inset: 0;
+  position: absolute;
   width: 100%;
 }
 
@@ -2378,14 +2377,16 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .hours-card {
+    min-height: 590px;
+  }
+
   .hours-card,
   .address-card {
-    min-height: 590px;
     padding: 48px;
   }
 
-  .map-wrap,
-  .map-wrap iframe {
+  .map-wrap {
     min-height: 460px;
   }
 
@@ -2450,16 +2451,8 @@ footer {
 }
 
 @media (max-width: 430px) {
-  .address-card {
-    min-height: 560px;
-  }
-
   .address-line {
     gap: 12px;
-  }
-
-  .address-line p {
-    min-height: 6.8em;
   }
 
   .location-icon {

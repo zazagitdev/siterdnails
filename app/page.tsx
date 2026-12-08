@@ -11,20 +11,12 @@ function whatsapp(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-const locations = [
-  {
-    neighborhood: "Freguesia, Jacarepaguá",
-    street: "R. Araguaia, 1763 — Loja E",
-    postalCode: "22745-271",
-    mapQuery: "Rua Araguaia, 1763, Loja E, Freguesia (Jacarepaguá), Rio de Janeiro, RJ 22745-271",
-  },
-  {
-    neighborhood: "Pechincha, Jacarepaguá",
-    street: "Estrada do Tindiba, 332 — Sala 307",
-    postalCode: "22740-360",
-    mapQuery: "Estrada do Tindiba, 332, Pechincha, Rio de Janeiro, RJ 22740-360",
-  },
-];
+const location = {
+  neighborhood: "Pechincha, Jacarepaguá",
+  street: "Estrada do Tindiba, 332 — Sala 307",
+  postalCode: "22740-360",
+  mapQuery: "Estrada do Tindiba, 332, Pechincha, Rio de Janeiro, RJ 22740-360",
+};
 
 type IconName =
   | "arrow"
@@ -155,7 +147,7 @@ const faqs = [
   },
   {
     question: "Onde fica o atendimento?",
-    answer: "São dois locais de atendimento: Rua Araguaia, 1763, Loja E, Freguesia (Jacarepaguá), Rio de Janeiro — RJ, CEP 22745-271; e Estrada do Tindiba, 332, Sala 307, Pechincha, Rio de Janeiro — RJ, CEP 22740-360. Confirme o local ao agendar pelo WhatsApp.",
+    answer: `O atendimento é na ${location.street}, Pechincha, Rio de Janeiro — RJ, CEP ${location.postalCode}.`,
   },
   {
     question: "Quais serviços estão disponíveis?",
@@ -188,14 +180,14 @@ export default function Home() {
     image: "/images/renata-dias-hero-agosto-2026.jpg",
     priceRange: "$$",
     sameAs: ["https://www.instagram.com/renatadiasnails"],
-    address: locations.map((location) => ({
+    address: {
       "@type": "PostalAddress",
       streetAddress: location.street,
       addressLocality: "Rio de Janeiro",
       addressRegion: "RJ",
       postalCode: location.postalCode,
       addressCountry: "BR",
-    })),
+    },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -271,7 +263,7 @@ export default function Home() {
               </div>
               <div className="hero-facts" aria-label="Informações de atendimento">
                 <span><Icon name="calendar-check" /> Quarta a sábado, 10h às 19h</span>
-                <span><Icon name="pin" /> Freguesia e Pechincha, Jacarepaguá</span>
+                <span><Icon name="pin" /> {location.neighborhood}</span>
               </div>
             </div>
 
@@ -445,9 +437,7 @@ export default function Home() {
         <section className="section location" id="localizacao">
           <div className="container">
             <div className="location-panels">
-              {locations.map((location, index) => (
-              <div className="location-site" key={location.postalCode}>
-              <article className="address-card" data-aos="fade-up" data-aos-delay={index * 120}>
+              <article className="address-card" data-aos="fade-up">
                 <p className="location-kicker">Onde encontrar</p>
                 <div className="address-line">
                   <span className="location-icon"><Icon name="pin" /></span>
@@ -456,32 +446,30 @@ export default function Home() {
                     <p>{location.street}<br/>Rio de Janeiro — RJ, CEP {location.postalCode}</p>
                   </div>
                 </div>
-                <p className="address-note">O agendamento é feito diretamente pelo WhatsApp. Confirme com a Renata o local e o melhor horário para você.</p>
+                <p className="address-note">O agendamento é feito diretamente pelo WhatsApp. Fale com a Renata para escolher o melhor horário para você.</p>
                 <div className="location-actions">
                   <a className="button button-primary" href={generalWhatsapp} target="_blank" rel="noreferrer"><Icon name="whatsapp" /> Agendar pelo WhatsApp</a>
                   <a className="button button-outline" href="https://www.instagram.com/renatadiasnails" target="_blank" rel="noreferrer"><Icon name="instagram" /> Seguir no Instagram</a>
                 </div>
               </article>
 
-            <div className="map-wrap" data-aos="fade-up">
-              <iframe
-                title={`Localização da Renata Dias — ${location.street}, ${location.neighborhood}`}
-                src={`https://maps.google.com/maps?hl=pt-BR&q=${encodeURIComponent(location.mapQuery)}&z=18&t=m&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-              <a
-                className="button map-action"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.mapQuery)}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="pin" /> Abrir no Google Maps
-              </a>
-            </div>
+              <div className="map-wrap" data-aos="fade-up" data-aos-delay="120">
+                <iframe
+                  title={`Localização da Renata Dias — ${location.street}, ${location.neighborhood}`}
+                  src={`https://maps.google.com/maps?hl=pt-BR&q=${encodeURIComponent(location.mapQuery)}&z=18&t=m&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <a
+                  className="button map-action"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.mapQuery)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="pin" /> Abrir no Google Maps
+                </a>
               </div>
-              ))}
             </div>
           </div>
         </section>
@@ -531,8 +519,7 @@ export default function Home() {
           <div className="footer-service" data-aos="fade-up" data-aos-delay="140">
             <strong>ATENDIMENTO</strong>
             <p>
-              <span className="footer-address">R. Araguaia, 1763 — Loja E<br/>Freguesia, Rio de Janeiro — RJ</span>
-              <span className="footer-address">Estrada do Tindiba, 332 — Sala 307<br/>Pechincha, Rio de Janeiro — RJ</span>
+              <span className="footer-address">{location.street}<br/>Pechincha, Rio de Janeiro — RJ, CEP {location.postalCode}</span>
             </p>
           </div>
           <nav className="footer-navigation" aria-label="Navegação do rodapé" data-aos="fade-up" data-aos-delay="200">
