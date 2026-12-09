@@ -6,7 +6,7 @@ import SectionNavigation from "./SectionNavigationController";
 import WhatsAppFloat from "./WhatsAppFloat";
 
 const WHATSAPP_NUMBER = "5521970580095";
-const BOOKING_URL = "https://maapp.com.br/renatadiasnails";
+const BOOKING_URL = "https://online.maapp.com.br/Renatadiasnails";
 
 function whatsapp(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -93,37 +93,31 @@ const services = [
     number: "01",
     title: "Manicure",
     text: "Preparação, cuidado das cutículas, esmaltação e finalização para mãos bonitas e bem-cuidadas.",
-    cta: "Agendar manicure",
   },
   {
     number: "02",
     title: "Pedicure",
     text: "Cuidado completo para as unhas dos pés, com atenção, esmaltação e acabamento delicado.",
-    cta: "Agendar pedicure",
   },
   {
     number: "03",
     title: "Spa dos Pés e Mãos",
     text: "Foco em tratamentos relaxantes, esfoliação profunda, hidratação intensiva e reflexologia.",
-    cta: "Agendar spa",
   },
   {
     number: "04",
     title: "Terapia Podal",
     text: "Um cuidado completo para promover conforto, relaxamento e bem-estar aos pés. O procedimento combina higienização, esfoliação, hidratação profunda e massagem relaxante, ajudando a aliviar o cansaço e a melhorar o aspecto da pele.",
-    cta: "Agendar terapia podal",
   },
   {
     number: "05",
     title: "Sobrancelhas",
     text: "Modelagem personalizada que valoriza o formato natural das sobrancelhas e harmoniza os traços do rosto. O procedimento é realizado com precisão e cuidado, proporcionando um olhar mais definido, equilibrado e expressivo.",
-    cta: "Agendar sobrancelhas",
   },
   {
     number: "06",
     title: "Depilação",
     text: "Remoção dos pelos com cuidado, higiene e atenção à sensibilidade de cada pele. O procedimento proporciona uma pele mais lisa, macia e bem cuidada, oferecendo conforto e praticidade para o dia a dia.",
-    cta: "Agendar depilação",
   },
 ];
 
@@ -288,7 +282,7 @@ export default function Home() {
                 <p className="eyebrow">Serviços</p>
                 <h2>O cuidado que cabe no seu momento</h2>
               </div>
-              <p>Encontre cuidados para unhas, mãos, pés, sobrancelhas e pele. Na agenda online, selecione o serviço desejado e consulte os horários disponíveis.</p>
+              <p>Consulte os serviços e horários disponíveis na agenda online. Se não encontrar o que procura, <a className="service-contact-link" href={contactWhatsapp} target="_blank" rel="noreferrer">fale com a Renata pelo WhatsApp</a>.</p>
             </div>
 
             <div className="service-grid">
@@ -304,8 +298,8 @@ export default function Home() {
                   </div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <a href={BOOKING_URL} target="_blank" rel="noreferrer">
-                    {service.cta} <Icon name="calendar" />
+                  <a href={BOOKING_URL} target="_blank" rel="noreferrer" aria-label={`Consultar na agenda — ${service.title}`}>
+                    Consultar na agenda <Icon name="calendar" />
                   </a>
                 </article>
               ))}

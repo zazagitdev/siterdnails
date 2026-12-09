@@ -790,6 +790,12 @@ html.mobile-menu-open body {
   gap: 18px;
 }
 
+.service-contact-link {
+  color: var(--rose-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .service-card {
   background: var(--paper-soft);
   border: 1px solid transparent;
