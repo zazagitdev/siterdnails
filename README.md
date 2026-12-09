@@ -1,8 +1,8 @@
 # Renata Dias | Nails Master
 
 Landing page de conversão para os atendimentos de Renata Dias, no Pechincha, em
-Jacarepaguá, Rio de Janeiro. A navegação direciona os agendamentos para o
-WhatsApp e apresenta serviços, resultados, experiência, localização e dúvidas.
+Jacarepaguá, Rio de Janeiro. A navegação direciona os agendamentos para o MaApp
+e mantém o WhatsApp como canal de contato.
 
 ## Estrutura
 

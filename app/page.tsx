@@ -6,6 +6,7 @@ import SectionNavigation from "./SectionNavigationController";
 import WhatsAppFloat from "./WhatsAppFloat";
 
 const WHATSAPP_NUMBER = "5521970580095";
+const BOOKING_URL = "https://maapp.com.br/renatadiasnails";
 
 function whatsapp(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -36,8 +37,7 @@ type IconName =
   | "shield"
   | "spa"
   | "sparkle"
-  | "therapy"
-  | "whatsapp";
+  | "therapy";
 
 function Icon({ name }: { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -59,13 +59,6 @@ function Icon({ name }: { name: IconName }) {
     spa: <><path d="M12 16.5c-3.2-2.7-4-7.2 0-12 4 4.8 3.2 9.3 0 12Z"/><path d="M10.7 14.7C8.3 11.6 5.4 10 2.8 10c-.1 4.6 3.4 8 9.2 9.4 5.8-1.4 9.3-4.8 9.2-9.4-2.6 0-5.5 1.6-7.9 4.7"/><path d="M8.2 17.9C6 17 4.4 15.2 3.5 12.7M15.8 17.9c2.2-.9 3.8-2.7 4.7-5.2M7 20.7h10"/></>,
     sparkle: <path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"/>,
     therapy: <><path d="M12 18.5c-2.1.2-3.7-1.1-3.8-3-.1-1.4.8-2.3 1.6-3.4.9-1.2 1-2.5 1.1-4 .1-1.9.7-3.7 2.3-3.8 1.8-.1 2.8 1.8 2.9 4.3.1 2.4-.3 5.3-1.3 7.3-.6 1.3-1.5 2.4-2.8 2.6Z"/><circle cx="10.4" cy="4.2" r=".65"/><circle cx="11.6" cy="2.7" r=".6"/><circle cx="13.2" cy="2.3" r=".55"/><circle cx="14.8" cy="2.6" r=".5"/><path d="M2.2 13.8c2-.2 3.5.4 4.8 1.7l1.4 1.4M2.8 17.3c1.8-.1 3.3.6 4.5 2l.8 1M21.8 13.8c-2-.2-3.5.4-4.8 1.7l-1.4 1.4M21.2 17.3c-1.8-.1-3.3.6-4.5 2l-.8 1"/></>,
-    whatsapp: (
-      <path
-        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.892-9.884a9.82 9.82 0 0 1 7.021 2.91 9.83 9.83 0 0 1 2.897 7.028c-.002 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.79 11.79 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.14 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"
-        fill="currentColor"
-        stroke="none"
-      />
-    ),
   };
 
   return (
@@ -101,49 +94,43 @@ const services = [
     title: "Manicure",
     text: "Preparação, cuidado das cutículas, esmaltação e finalização para mãos bonitas e bem-cuidadas.",
     cta: "Agendar manicure",
-    message: "Olá, Renata! Vim pelo site e gostaria de consultar os horários para manicure.",
   },
   {
     number: "02",
     title: "Pedicure",
     text: "Cuidado completo para as unhas dos pés, com atenção, esmaltação e acabamento delicado.",
     cta: "Agendar pedicure",
-    message: "Olá, Renata! Vim pelo site e gostaria de consultar os horários para pedicure.",
   },
   {
     number: "03",
     title: "Spa dos Pés e Mãos",
     text: "Foco em tratamentos relaxantes, esfoliação profunda, hidratação intensiva e reflexologia.",
     cta: "Agendar spa",
-    message: "Olá, Renata! Vim pelo site e gostaria de consultar os horários para Spa dos Pés e Mãos.",
   },
   {
     number: "04",
     title: "Terapia Podal",
     text: "Um cuidado completo para promover conforto, relaxamento e bem-estar aos pés. O procedimento combina higienização, esfoliação, hidratação profunda e massagem relaxante, ajudando a aliviar o cansaço e a melhorar o aspecto da pele.",
     cta: "Agendar terapia podal",
-    message: "Olá, Renata! Vim pelo site e gostaria de consultar os horários para Terapia Podal.",
   },
   {
     number: "05",
     title: "Sobrancelhas",
     text: "Modelagem personalizada que valoriza o formato natural das sobrancelhas e harmoniza os traços do rosto. O procedimento é realizado com precisão e cuidado, proporcionando um olhar mais definido, equilibrado e expressivo.",
     cta: "Agendar sobrancelhas",
-    message: "Olá, Renata! Vim pelo site e gostaria de consultar os horários para Sobrancelhas.",
   },
   {
     number: "06",
     title: "Depilação",
     text: "Remoção dos pelos com cuidado, higiene e atenção à sensibilidade de cada pele. O procedimento proporciona uma pele mais lisa, macia e bem cuidada, oferecendo conforto e praticidade para o dia a dia.",
     cta: "Agendar depilação",
-    message: "Olá, Renata! Vim pelo site e gostaria de consultar os horários para Depilação.",
   },
 ];
 
 const faqs = [
   {
     question: "Preciso agendar com antecedência?",
-    answer: "Sim. Os atendimentos são realizados com hora marcada, de quarta a sábado, pela manhã, das 10h às 13h, e à tarde, das 14h às 19h. Consulte a agenda pelo WhatsApp para encontrar o melhor horário.",
+    answer: "Sim. Os atendimentos são realizados com hora marcada, de quarta a sábado, pela manhã, das 10h às 13h, e à tarde, das 14h às 19h. Abra a agenda online para escolher o serviço e consultar os horários disponíveis.",
   },
   {
     question: "Onde fica o atendimento?",
@@ -159,7 +146,7 @@ const faqs = [
   },
   {
     question: "Como consulto valores e duração?",
-    answer: "Os valores e o tempo estimado são informados pelo WhatsApp de acordo com o serviço escolhido. Assim, você recebe as informações corretas antes de confirmar.",
+    answer: "Consulte os detalhes do serviço na agenda online. Se tiver dúvidas sobre valores ou duração antes de confirmar, fale com a Renata pelo WhatsApp.",
   },
   {
     question: "E se eu precisar remarcar?",
@@ -168,9 +155,7 @@ const faqs = [
 ];
 
 export default function Home() {
-  const generalMessage = "Olá, Renata! Vim pelo site e gostaria de consultar os horários disponíveis para um atendimento.";
-  const generalWhatsapp = whatsapp(generalMessage);
-  const headerWhatsapp = whatsapp("Olá, Renata! Vim pelo site e gostaria de agendar um atendimento.");
+  const contactWhatsapp = whatsapp("Olá, Renata! Vim pelo site e gostaria de tirar uma dúvida sobre o atendimento.");
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -236,12 +221,12 @@ export default function Home() {
             <span className="desktop-nav-indicator" aria-hidden="true" />
           </nav>
 
-          <a className="button button-whatsapp header-button header-schedule-button" href={headerWhatsapp} target="_blank" rel="noreferrer">
-            <Icon name="whatsapp" />
+          <a className="button button-booking header-button header-schedule-button" href={BOOKING_URL} target="_blank" rel="noreferrer">
+            <Icon name="calendar-check" />
             <span>Agendar</span>
           </a>
 
-          <MobileMenu whatsappUrl={generalWhatsapp} />
+          <MobileMenu bookingUrl={BOOKING_URL} />
         </div>
       </header>
 
@@ -252,13 +237,12 @@ export default function Home() {
               <p className="eyebrow hero-signature">NAIL DESIGNER — ESTÉTICA — TERAPIA</p>
               <h1>Mais que unhas bonitas: cuidado, técnica e personalidade.</h1>
               <p className="hero-lead">
-                Atendimento com Renata Dias em Jacarepaguá. Escolha o serviço, consulte a agenda e confirme seu horário diretamente pelo WhatsApp.
+                Atendimento com Renata Dias em Jacarepaguá. Escolha seu serviço e agende um horário online.
               </p>
               <div className="hero-actions">
-                <a className="button button-whatsapp hero-schedule-button" href={generalWhatsapp} target="_blank" rel="noreferrer">
-                  <span>Consultar horários</span>
-                  <span className="hero-schedule-arrow" aria-hidden="true"><Icon name="arrow" /></span>
-                  <span className="hero-schedule-whatsapp" aria-hidden="true"><Icon name="whatsapp" /></span>
+                <a className="button button-booking hero-schedule-button" href={BOOKING_URL} target="_blank" rel="noreferrer">
+                  <span>Agendar online</span>
+                  <Icon name="calendar-check" />
                 </a>
               </div>
               <div className="hero-facts" aria-label="Informações de atendimento">
@@ -286,12 +270,12 @@ export default function Home() {
               <p className="eyebrow hero-signature mobile-hero-signature" data-aos="fade-up">NAIL DESIGNER — ESTÉTICA — TERAPIA</p>
               <a
                 className="mobile-hero-booking"
-                href={generalWhatsapp}
+                href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
               >
-                <span>Agendar pelo WhatsApp</span>
-                <Icon name="whatsapp" />
+                <span>Agendar online</span>
+                <Icon name="calendar-check" />
               </a>
             </div>
           </div>
@@ -304,7 +288,7 @@ export default function Home() {
                 <p className="eyebrow">Serviços</p>
                 <h2>O cuidado que cabe no seu momento</h2>
               </div>
-              <p>Encontre cuidados para unhas, mãos, pés, sobrancelhas e pele. Se tiver dúvida, a Renata ajuda você pelo WhatsApp.</p>
+              <p>Encontre cuidados para unhas, mãos, pés, sobrancelhas e pele. Na agenda online, selecione o serviço desejado e consulte os horários disponíveis.</p>
             </div>
 
             <div className="service-grid">
@@ -320,8 +304,8 @@ export default function Home() {
                   </div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <a href={whatsapp(service.message)} target="_blank" rel="noreferrer">
-                    {service.cta} <Icon name="arrow" />
+                  <a href={BOOKING_URL} target="_blank" rel="noreferrer">
+                    {service.cta} <Icon name="calendar" />
                   </a>
                 </article>
               ))}
@@ -371,7 +355,7 @@ export default function Home() {
                 <li><Icon name="check" /> Processo cuidadoso do início ao fim</li>
                 <li><Icon name="check" /> Atendimento próximo e sem pressa</li>
               </ul>
-              <a className="button button-primary" href={whatsapp("Olá, Renata! Vi o resultado no site e gostaria de agendar meu atendimento.")} target="_blank" rel="noreferrer">
+              <a className="button button-primary" href={BOOKING_URL} target="_blank" rel="noreferrer">
                 Quero agendar também
               </a>
             </div>
@@ -423,13 +407,13 @@ export default function Home() {
               <h2>Três passos e seu horário está encaminhado</h2>
             </div>
             <ol className="steps-grid">
-              <li data-aos="fade-up"><span>1</span><div><h3>Chame no WhatsApp</h3><p>Envie a mensagem pronta e diga qual serviço procura.</p></div></li>
-              <li data-aos="fade-up" data-aos-delay="90"><span>2</span><div><h3>Escolha o horário</h3><p>Confira as opções disponíveis entre quarta e sábado.</p></div></li>
-              <li data-aos="fade-up" data-aos-delay="180"><span>3</span><div><h3>Confirme e venha</h3><p>Receba as informações e compareça no horário combinado.</p></div></li>
+              <li data-aos="fade-up"><span>1</span><div><h3>Escolha o serviço</h3><p>Abra a agenda online e selecione o atendimento que deseja.</p></div></li>
+              <li data-aos="fade-up" data-aos-delay="90"><span>2</span><div><h3>Escolha o horário</h3><p>Consulte as datas e os horários disponíveis para o serviço escolhido.</p></div></li>
+              <li data-aos="fade-up" data-aos-delay="180"><span>3</span><div><h3>Confirme seu agendamento</h3><p>Siga as instruções da agenda para concluir a reserva.</p></div></li>
             </ol>
             <div className="center-action" data-aos="fade-up">
-              <a className="button button-whatsapp" href={generalWhatsapp} target="_blank" rel="noreferrer"><Icon name="whatsapp" /> Consultar agenda agora</a>
-              <small>Você fala diretamente com a Renata.</small>
+              <a className="button button-booking" href={BOOKING_URL} target="_blank" rel="noreferrer"><Icon name="calendar-check" /> Abrir agenda online</a>
+              <small>A agenda abre em uma nova aba.</small>
             </div>
           </div>
         </section>
@@ -446,9 +430,9 @@ export default function Home() {
                     <p>{location.street}<br/>Rio de Janeiro — RJ, CEP {location.postalCode}</p>
                   </div>
                 </div>
-                <p className="address-note">O agendamento é feito diretamente pelo WhatsApp. Fale com a Renata para escolher o melhor horário para você.</p>
+                <p className="address-note">O atendimento é com hora marcada. Consulte a agenda online para escolher seu serviço e horário.</p>
                 <div className="location-actions">
-                  <a className="button button-primary" href={generalWhatsapp} target="_blank" rel="noreferrer"><Icon name="whatsapp" /> Agendar pelo WhatsApp</a>
+                  <a className="button button-primary" href={BOOKING_URL} target="_blank" rel="noreferrer"><Icon name="calendar-check" /> Agendar online</a>
                   <a className="button button-outline" href="https://www.instagram.com/renatadiasnails" target="_blank" rel="noreferrer"><Icon name="instagram" /> Seguir no Instagram</a>
                 </div>
               </article>
@@ -491,9 +475,9 @@ export default function Home() {
             <div data-aos="fade-up">
               <p className="eyebrow">Seu próximo horário</p>
               <h2>Quer reservar seu próximo momento de cuidado?</h2>
-              <p>Fale com a Renata e consulte os horários disponíveis. A mensagem já vai pronta para facilitar.</p>
+              <p>Na agenda online, você escolhe o serviço e consulta os horários disponíveis.</p>
             </div>
-            <a className="button button-light" data-aos="fade-up" data-aos-delay="100" href={generalWhatsapp} target="_blank" rel="noreferrer"><Icon name="whatsapp" /> Ver horários no WhatsApp</a>
+            <a className="button button-light" data-aos="fade-up" data-aos-delay="100" href={BOOKING_URL} target="_blank" rel="noreferrer"><Icon name="calendar-check" /> Agendar online</a>
           </div>
         </section>
       </main>
@@ -511,9 +495,9 @@ export default function Home() {
               <InstagramLogo />
               <span>@renatadiasnails</span>
             </a>
-            <a className="footer-contact-link" href={generalWhatsapp} target="_blank" rel="noreferrer" aria-label="Agendar horário pelo WhatsApp">
+            <a className="footer-contact-link" href={contactWhatsapp} target="_blank" rel="noreferrer" aria-label="Falar com a Renata pelo WhatsApp">
               <WhatsAppLogo />
-              <span>Agendar horário</span>
+              <span>Fale pelo WhatsApp</span>
             </a>
           </div>
           <div className="footer-service" data-aos="fade-up" data-aos-delay="140">
@@ -534,7 +518,7 @@ export default function Home() {
         <div className="container footer-bottom"><span>© 2026 Renata Dias — Todos os direitos reservados</span><span className="footer-cnpj">CNPJ 36.700.076/0001-77</span><span>Atendimento com hora marcada</span></div>
       </footer>
 
-      <WhatsAppFloat href={generalWhatsapp}>
+      <WhatsAppFloat href={contactWhatsapp}>
         <WhatsAppLogo />
       </WhatsAppFloat>
     </>
