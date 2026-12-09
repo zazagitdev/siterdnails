@@ -295,8 +295,8 @@ export default function Home() {
                   </div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <a href={BOOKING_URL} target="_blank" rel="noreferrer" aria-label={`Consultar na agenda — ${service.title}`}>
-                    Consultar na agenda
+                  <a href={BOOKING_URL} target="_blank" rel="noreferrer" aria-label={`Agendar atendimento — ${service.title}`}>
+                    Agendar atendimento
                   </a>
                 </article>
               ))}

@@ -755,8 +755,6 @@ html.mobile-menu-open body {
 
 .service-contact-link {
   color: var(--rose-dark);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
 }
 
 .service-card {
