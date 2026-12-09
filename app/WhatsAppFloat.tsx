@@ -53,7 +53,7 @@ export default function WhatsAppFloat({ href, children }: WhatsAppFloatProps) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      aria-label="Tirar uma dúvida pelo WhatsApp"
+      aria-label="Falar com a Renata pelo WhatsApp"
     >
       {children}
     </a>

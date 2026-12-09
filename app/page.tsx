@@ -149,7 +149,7 @@ const faqs = [
 ];
 
 export default function Home() {
-  const contactWhatsapp = whatsapp("Olá, Renata! Vim pelo site e gostaria de tirar uma dúvida sobre o atendimento.");
+  const contactWhatsapp = whatsapp("Olá, Renata! Vim pelo site e gostaria de consultar os horários disponíveis para um atendimento.");
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -424,9 +424,9 @@ export default function Home() {
                     <p>{location.street}<br/>Rio de Janeiro — RJ, CEP {location.postalCode}</p>
                   </div>
                 </div>
-                <p className="address-note">O atendimento é com hora marcada. Consulte a agenda online para escolher seu serviço e horário.</p>
+                <p className="address-note">O atendimento é com hora marcada. Se preferir, fale com a Renata pelo WhatsApp.</p>
                 <div className="location-actions">
-                  <a className="button button-primary" href={BOOKING_URL} target="_blank" rel="noreferrer"><Icon name="calendar-check" /> Agendar online</a>
+                  <a className="button button-primary" href={contactWhatsapp} target="_blank" rel="noreferrer"><WhatsAppLogo /> Falar pelo WhatsApp</a>
                   <a className="button button-outline" href="https://www.instagram.com/renatadiasnails" target="_blank" rel="noreferrer"><Icon name="instagram" /> Seguir no Instagram</a>
                 </div>
               </article>
