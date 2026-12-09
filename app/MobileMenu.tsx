@@ -153,10 +153,6 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
           rel="noreferrer"
           onClick={() => closeMenu()}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 2v4M16 2v4M3 10h18m-12 6 2 2 4-4" />
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-          </svg>
           Agendar online
         </a>
 

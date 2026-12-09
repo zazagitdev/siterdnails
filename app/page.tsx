@@ -216,7 +216,6 @@ export default function Home() {
           </nav>
 
           <a className="button button-booking header-button header-schedule-button" href={BOOKING_URL} target="_blank" rel="noreferrer">
-            <Icon name="calendar-check" />
             <span>Agendar</span>
           </a>
 
@@ -236,7 +235,6 @@ export default function Home() {
               <div className="hero-actions">
                 <a className="button button-booking hero-schedule-button" href={BOOKING_URL} target="_blank" rel="noreferrer">
                   <span>Agendar online</span>
-                  <Icon name="calendar-check" />
                 </a>
               </div>
               <div className="hero-facts" aria-label="Informações de atendimento">
@@ -269,7 +267,6 @@ export default function Home() {
                 rel="noreferrer"
               >
                 <span>Agendar online</span>
-                <Icon name="calendar-check" />
               </a>
             </div>
           </div>
@@ -299,7 +296,7 @@ export default function Home() {
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
                   <a href={BOOKING_URL} target="_blank" rel="noreferrer" aria-label={`Consultar na agenda — ${service.title}`}>
-                    Consultar na agenda <Icon name="calendar" />
+                    Consultar na agenda
                   </a>
                 </article>
               ))}
@@ -406,7 +403,7 @@ export default function Home() {
               <li data-aos="fade-up" data-aos-delay="180"><span>3</span><div><h3>Confirme seu agendamento</h3><p>Siga as instruções da agenda para concluir a reserva.</p></div></li>
             </ol>
             <div className="center-action" data-aos="fade-up">
-              <a className="button button-booking" href={BOOKING_URL} target="_blank" rel="noreferrer"><Icon name="calendar-check" /> Abrir agenda online</a>
+              <a className="button button-booking" href={BOOKING_URL} target="_blank" rel="noreferrer">Abrir agenda online</a>
               <small>A agenda abre em uma nova aba.</small>
             </div>
           </div>
@@ -471,7 +468,7 @@ export default function Home() {
               <h2>Quer reservar seu próximo momento de cuidado?</h2>
               <p>Na agenda online, você escolhe o serviço e consulta os horários disponíveis.</p>
             </div>
-            <a className="button button-light" data-aos="fade-up" data-aos-delay="100" href={BOOKING_URL} target="_blank" rel="noreferrer"><Icon name="calendar-check" /> Agendar online</a>
+            <a className="button button-light" data-aos="fade-up" data-aos-delay="100" href={BOOKING_URL} target="_blank" rel="noreferrer">Agendar online</a>
           </div>
         </section>
       </main>

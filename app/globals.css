@@ -518,16 +518,6 @@ h3 {
   width: min(100%, 340px);
 }
 
-.mobile-menu-cta svg {
-  fill: none;
-  height: 21px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
-  width: 21px;
-}
-
 .mobile-menu-cta:hover,
 .mobile-menu-cta:focus-visible {
   background: rgba(255, 255, 255, 0.1);
@@ -642,37 +632,10 @@ html.mobile-menu-open body {
   border-radius: 999px;
   font-size: 1.06rem;
   font-weight: 500;
-  justify-content: space-between;
+  justify-content: center;
   min-height: 64px;
   padding: 0 27px 0 31px;
   width: min(100%, 360px);
-}
-
-.hero-schedule-button .icon {
-  height: 26px;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  width: 26px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-schedule-button:hover .icon,
-  .hero-schedule-button:focus-visible .icon {
-    animation: schedule-icon-forward 680ms ease-in-out infinite alternate;
-  }
-}
-
-.hero-schedule-button:active .icon {
-  transform: translateX(5px);
-}
-
-@keyframes schedule-icon-forward {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(5px);
-  }
 }
 
 .hero-facts {
@@ -2002,11 +1965,6 @@ footer {
     width: auto;
   }
 
-  .hero-schedule-button .icon {
-    height: 18px;
-    width: 18px;
-  }
-
   .container {
     padding-inline: 40px;
   }
@@ -2170,11 +2128,6 @@ footer {
 
   .header-button:hover {
     transform: translate(20px, -2px);
-  }
-
-  .header-schedule-button .icon {
-    height: 19px;
-    width: 19px;
   }
 
   .mobile-menu {
@@ -2850,11 +2803,6 @@ footer {
     transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
     width: min(100%, 540px);
     z-index: 2;
-  }
-
-  .mobile-hero-booking .icon {
-    height: 23px;
-    width: 23px;
   }
 
   .mobile-hero-booking:active {
