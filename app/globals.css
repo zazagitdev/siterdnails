@@ -1314,6 +1314,11 @@ html.mobile-menu-open body {
   margin-top: 34px;
 }
 
+/* Preserve the original button widths without a trailing booking icon. */
+.center-action .button-booking {
+  min-inline-size: min(100%, 15.6rem);
+}
+
 .center-action small {
   color: rgba(255, 255, 255, 0.65);
 }
@@ -1674,6 +1679,10 @@ html.mobile-menu-open body {
   z-index: 1;
 }
 
+.final-cta-inner .button-light {
+  min-inline-size: min(100%, 16.65rem);
+}
+
 /* Footer */
 footer {
   background: #302829;
@@ -1961,6 +1970,7 @@ footer {
     gap: 13px;
     justify-content: center;
     min-height: 52px;
+    min-inline-size: min(100%, 12.4rem);
     padding: 0 19px 0 22px;
     width: auto;
   }
