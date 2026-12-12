@@ -6,7 +6,7 @@ import SectionNavigation from "./SectionNavigationController";
 import WhatsAppFloat from "./WhatsAppFloat";
 
 const WHATSAPP_NUMBER = "5521970580095";
-const BOOKING_URL = "https://online.maapp.com.br/Renatadiasnails";
+const BOOKING_URL = "https://agenda-renata-dias.isaiasdacdd11.chatgpt.site/";
 
 function whatsapp(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -91,31 +91,37 @@ function InstagramLogo() {
 const services = [
   {
     number: "01",
+    bookingId: "manicure",
     title: "Manicure",
     text: "Preparação, cuidado das cutículas, esmaltação e finalização para mãos bonitas e bem-cuidadas.",
   },
   {
     number: "02",
+    bookingId: "pedicure",
     title: "Pedicure",
     text: "Cuidado completo para as unhas dos pés, com atenção, esmaltação e acabamento delicado.",
   },
   {
     number: "03",
+    bookingId: "spa",
     title: "Spa dos Pés e Mãos",
     text: "Foco em tratamentos relaxantes, esfoliação profunda, hidratação intensiva e reflexologia.",
   },
   {
     number: "04",
+    bookingId: "terapia",
     title: "Terapia Podal",
     text: "Um cuidado completo para promover conforto, relaxamento e bem-estar aos pés. O procedimento combina higienização, esfoliação, hidratação profunda e massagem relaxante, ajudando a aliviar o cansaço e a melhorar o aspecto da pele.",
   },
   {
     number: "05",
+    bookingId: "sobrancelhas",
     title: "Sobrancelhas",
     text: "Modelagem personalizada que valoriza o formato natural das sobrancelhas e harmoniza os traços do rosto. O procedimento é realizado com precisão e cuidado, proporcionando um olhar mais definido, equilibrado e expressivo.",
   },
   {
     number: "06",
+    bookingId: "depilacao",
     title: "Depilação",
     text: "Remoção dos pelos com cuidado, higiene e atenção à sensibilidade de cada pele. O procedimento proporciona uma pele mais lisa, macia e bem cuidada, oferecendo conforto e praticidade para o dia a dia.",
   },
@@ -144,7 +150,7 @@ const faqs = [
   },
   {
     question: "E se eu precisar remarcar?",
-    answer: "Avise pelo WhatsApp com a maior antecedência possível. A Renata verificará outro horário disponível para você.",
+    answer: "Abra o link da sua reserva e toque em Remarcar para escolher outro horário disponível. Se precisar de ajuda, fale com a Renata pelo WhatsApp.",
   },
 ];
 
@@ -295,7 +301,7 @@ export default function Home() {
                   </div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <a href={BOOKING_URL} target="_blank" rel="noreferrer" aria-label={`Agendar atendimento — ${service.title}`}>
+                  <a href={`${BOOKING_URL}?servico=${service.bookingId}`} target="_blank" rel="noreferrer" aria-label={`Agendar atendimento — ${service.title}`}>
                     Agendar atendimento
                   </a>
                 </article>
