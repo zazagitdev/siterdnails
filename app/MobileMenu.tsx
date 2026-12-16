@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { scrollToSection } from "./sectionNavigation";
+import { cancelSectionScroll, scrollToSection } from "./sectionNavigation";
 
 type MobileMenuProps = {
   bookingUrl: string;
@@ -12,13 +12,9 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
   const navigationRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  function closeMenu(returnFocus = false) {
+  function closeMenu() {
+    toggleRef.current?.focus({ preventScroll: true });
     setIsOpen(false);
-    if (returnFocus) {
-      window.requestAnimationFrame(() =>
-        toggleRef.current?.focus({ preventScroll: true }),
-      );
-    }
   }
 
   function navigateToSection(event: MouseEvent<HTMLAnchorElement>) {
@@ -26,9 +22,7 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
     if (!hash) return;
 
     event.preventDefault();
-    document.documentElement.classList.remove("mobile-menu-open");
-    document.body.classList.remove("mobile-menu-open");
-    closeMenu(true);
+    closeMenu();
 
     window.requestAnimationFrame(() => {
       scrollToSection(hash);
@@ -39,19 +33,20 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
     if (!isOpen) return;
 
     const root = document.documentElement;
-    const body = document.body;
     const desktop = window.matchMedia("(min-width: 960px)");
 
+    cancelSectionScroll();
+    // Keep the page and the toggle in place when the scrollbar disappears.
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--menu-scrollbar", `${scrollbarWidth}px`);
     root.classList.add("mobile-menu-open");
-    body.classList.add("mobile-menu-open");
 
-    const focusFrame = window.requestAnimationFrame(() => {
-      navigationRef.current?.querySelector<HTMLAnchorElement>("a[href]")?.focus();
-    });
+    if (navigationRef.current) navigationRef.current.scrollTop = 0;
+    toggleRef.current?.focus({ preventScroll: true });
 
     function handleKeydown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        closeMenu(true);
+        closeMenu();
         return;
       }
 
@@ -86,11 +81,10 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
     desktop.addEventListener("change", closeOnDesktop);
 
     return () => {
-      window.cancelAnimationFrame(focusFrame);
       document.removeEventListener("keydown", handleKeydown);
       desktop.removeEventListener("change", closeOnDesktop);
       root.classList.remove("mobile-menu-open");
-      body.classList.remove("mobile-menu-open");
+      root.style.removeProperty("--menu-scrollbar");
     };
   }, [isOpen]);
 
@@ -103,7 +97,7 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
         aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => (isOpen ? closeMenu() : setIsOpen(true))}
       >
         <span className="mobile-menu-icon" aria-hidden="true">
           <span />
@@ -117,8 +111,9 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
         ref={navigationRef}
         aria-label="Navegação mobile"
         aria-hidden={!isOpen}
+        inert={!isOpen}
         onClick={(event) => {
-          if (event.target === event.currentTarget) closeMenu(true);
+          if (event.target === event.currentTarget) closeMenu();
         }}
       >
         <a
@@ -138,11 +133,11 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
         <div className="mobile-menu-content">
           <p className="mobile-menu-kicker">Navegue pelo site</p>
           <div className="mobile-menu-links">
-            <a href="#servicos" onClick={navigateToSection}>Serviços</a>
-            <a href="#resultado" onClick={navigateToSection}>Resultados</a>
-            <a href="#sobre" onClick={navigateToSection}>Sobre</a>
-            <a href="#localizacao" onClick={navigateToSection}>Localização</a>
-            <a href="#duvidas" onClick={navigateToSection}>Dúvidas</a>
+            <a href="#servicos" onClick={navigateToSection}><span>Serviços</span></a>
+            <a href="#resultado" onClick={navigateToSection}><span>Resultados</span></a>
+            <a href="#sobre" onClick={navigateToSection}><span>Sobre</span></a>
+            <a href="#localizacao" onClick={navigateToSection}><span>Localização</span></a>
+            <a href="#duvidas" onClick={navigateToSection}><span>Dúvidas</span></a>
           </div>
         </div>
 
@@ -151,7 +146,7 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
           href={bookingUrl}
           target="_blank"
           rel="noreferrer"
-          onClick={() => closeMenu()}
+          onClick={closeMenu}
         >
           Agendar online
         </a>

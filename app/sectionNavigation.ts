@@ -86,14 +86,14 @@ export function scrollToSection(hash: string) {
     window.removeEventListener("keydown", interruptFromKeyboard);
   };
 
-  const duration = Math.min(520, Math.max(320, 260 + Math.abs(distance) * 0.06));
+  const duration = Math.min(820, Math.max(420, 350 + Math.abs(distance) * 0.075));
   let startedAt: number | null = null;
 
   const animate = (timestamp: number) => {
     startedAt ??= timestamp;
 
     const progress = Math.min(1, (timestamp - startedAt) / duration);
-    const easedProgress = 1 - Math.pow(1 - progress, 3);
+    const easedProgress = progress * progress * (3 - 2 * progress);
 
     window.scrollTo({
       top: startTop + distance * easedProgress,
