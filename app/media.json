@@ -1,0 +1,8 @@
+{
+  "portrait": { "file": "renata-dias-hero-mobile-agosto-2026.png", "widths": [640, 800, 941] },
+  "landscape": { "file": "renata-dias-hero-desktop-agosto-2026.png", "widths": [1440, 1672] },
+  "ombre": { "file": "unhas-ombre-renata-dias.jpg", "widths": [420, 768, 1080], "originalWidth": 1600 },
+  "rose": { "file": "unhas-rose-renata-dias.jpg", "widths": [420, 768], "originalWidth": 1200 },
+  "nude": { "file": "unhas-nude-renata-dias.jpg", "widths": [420], "originalWidth": 720 },
+  "about": { "file": "renata-dias-atendimento.jpg", "widths": [640, 800], "originalWidth": 1280 }
+}

@@ -1,3 +1,24 @@
+/* Preload the body face and the appropriate heading weight for this viewport. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/optimized/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/optimized/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Mulish";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/optimized/mulish-latin-500-normal.woff2") format("woff2");
+}
 
 :root {
   --paper: #fffdfc;
@@ -1187,21 +1208,27 @@ html.mobile-menu-open body {
   }
 }
 
-[data-aos="fade-up"] {
-  transform: translate3d(0, 28px, 0);
-}
+/* Content stays visible before hydration and when JavaScript is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: hero-enter 700ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
 
-[data-aos="fade-down"] {
-  transform: translate3d(0, -18px, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .reveal-once {
+    animation: rise 850ms cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0ms) backwards;
   }
 }
+
+@keyframes hero-enter {
+  from { transform: translateY(18px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Standards */
 .standards {
   background: var(--paper-soft);
@@ -2146,10 +2173,7 @@ footer {
     --desktop-header-safe-area: 88px;
     align-items: center;
     background-color: #f3f0e5;
-    background-image: url("/images/renata-dias-hero-desktop-agosto-2026.png");
-    background-position: 65% top;
-    background-repeat: no-repeat;
-    background-size: cover;
+    background-image: none;
     display: flex;
     height: clamp(785px, 56.25vw, 100vh);
     height: clamp(785px, 56.25vw, 100svh);
@@ -2184,7 +2208,7 @@ footer {
 
   .hero-stage {
     bottom: 0;
-    display: none;
+    display: block;
     left: 0;
     order: 0;
     pointer-events: none;
@@ -2264,7 +2288,6 @@ footer {
   }
 
   html.browser-non-safari .hero-stage {
-    display: block;
     top: var(--desktop-header-safe-area);
     -webkit-mask-image: none;
     mask-image: none;
@@ -2612,12 +2635,6 @@ footer {
     padding: 0 clamp(18px, 5.6vw, 28px);
     position: relative;
     width: 100%;
-  }
-
-  .hero-stage [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 
   .mobile-hero-identity {

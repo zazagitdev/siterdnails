@@ -1,3 +1,4 @@
+import { about, gallery, landscape, portrait } from "./media";
 import ExperienceStats from "./ExperienceStats";
 import FAQAccordion from "./FAQAccordion";
 import HeaderScrollState from "./HeaderScrollState";
@@ -199,10 +200,10 @@ export default function Home() {
           <a className="brand" href="#inicio" aria-label="Renata Dias — início">
             <img
               className="brand-mark"
-              src="/images/renata-dias-logo-transparent-2026.png"
+              src="/optimized/rd.webp"
               alt="Monograma RD"
-              width="718"
-              height="497"
+              width="420"
+              height="291"
             />
           </a>
 
@@ -226,7 +227,7 @@ export default function Home() {
       <main id="conteudo">
         <section className="hero" id="inicio">
           <div className="container hero-grid">
-            <div className="hero-copy" data-aos="fade-up">
+            <div className="hero-copy">
               <p className="eyebrow hero-signature">NAIL DESIGNER — ESTÉTICA — TERAPIA</p>
               <h1>Mais que unhas bonitas: cuidado, técnica e personalidade.</h1>
               <p className="hero-lead">
@@ -244,22 +245,21 @@ export default function Home() {
             </div>
 
             <div className="hero-stage">
-              <div className="mobile-hero-identity" data-aos="fade-up">
+              <div className="mobile-hero-identity">
                 <strong>Renata Dias</strong>
                 <span>NAILS MASTER</span>
               </div>
               <div className="hero-visual">
                 <div className="hero-photo-wrap">
                   <picture>
-                    <source
-                      media="(min-width: 960px)"
-                      srcSet="/images/renata-dias-hero-desktop-agosto-2026.png"
-                    />
+                    <source {...landscape} type="image/webp" width="1672" height="941" />
+                    <source media={landscape.media} srcSet="/images/renata-dias-hero-desktop-agosto-2026.png" width="1672" height="941" />
+                    <source {...portrait} type="image/webp" />
                     <img src="/images/renata-dias-hero-mobile-agosto-2026.png" alt="Retrato profissional de Renata Dias" width="941" height="1672" fetchPriority="high" />
                   </picture>
                 </div>
               </div>
-              <p className="eyebrow hero-signature mobile-hero-signature" data-aos="fade-up">NAIL DESIGNER — ESTÉTICA — TERAPIA</p>
+              <p className="eyebrow hero-signature mobile-hero-signature">NAIL DESIGNER — ESTÉTICA — TERAPIA</p>
               <a
                 className="mobile-hero-booking"
                 href={BOOKING_URL}
@@ -309,7 +309,7 @@ export default function Home() {
             <div className="result-gallery" aria-label="Resultados reais de trabalhos realizados por Renata Dias">
               <figure className="result-photo" data-aos="fade-up">
                 <div className="result-photo-frame">
-                  <img src="/images/unhas-ombre-renata-dias.jpg" alt="Unhas com acabamento ombré em rosa e branco feitas por Renata Dias" width="1600" height="1498" loading="lazy" />
+                  <img src="/images/unhas-ombre-renata-dias.jpg" srcSet={gallery.ombre} sizes={gallery.sizes} decoding="async" alt="Unhas com acabamento ombré em rosa e branco feitas por Renata Dias" width="1600" height="1498" loading="lazy" />
                 </div>
                 <figcaption>
                   <strong>Acabamento Ombré</strong>
@@ -318,7 +318,7 @@ export default function Home() {
               </figure>
               <figure className="result-photo" data-aos="fade-up" data-aos-delay="90">
                 <div className="result-photo-frame">
-                  <img src="/images/unhas-rose-renata-dias.jpg" alt="Unhas em tom rosé com acabamento brilhante feitas por Renata Dias" width="1200" height="1600" loading="lazy" />
+                  <img src="/images/unhas-rose-renata-dias.jpg" srcSet={gallery.rose} sizes={gallery.sizes} decoding="async" alt="Unhas em tom rosé com acabamento brilhante feitas por Renata Dias" width="1200" height="1600" loading="lazy" />
                 </div>
                 <figcaption>
                   <strong>Esmaltação Rosé</strong>
@@ -327,7 +327,7 @@ export default function Home() {
               </figure>
               <figure className="result-photo" data-aos="fade-up" data-aos-delay="180">
                 <div className="result-photo-frame">
-                  <img src="/images/unhas-nude-renata-dias.jpg" alt="Unhas em tom nude claro com acabamento brilhante feitas por Renata Dias" width="720" height="1280" loading="lazy" />
+                  <img src="/images/unhas-nude-renata-dias.jpg" srcSet={gallery.nude} sizes={gallery.sizes} decoding="async" alt="Unhas em tom nude claro com acabamento brilhante feitas por Renata Dias" width="720" height="1280" loading="lazy" />
                 </div>
                 <figcaption>
                   <strong>Esmaltação Nude</strong>
@@ -369,7 +369,7 @@ export default function Home() {
               </a>
             </div>
             <div className="about-gallery" data-aos="fade-up" data-aos-delay="120">
-              <img className="about-wide" src="/images/renata-dias-atendimento.jpg" alt="Renata Dias apresentando seu trabalho de manicure" width="1280" height="853" loading="lazy" />
+              <img className="about-wide" {...about} decoding="async" src="/images/renata-dias-atendimento.jpg" alt="Renata Dias apresentando seu trabalho de manicure" width="1280" height="853" loading="lazy" />
             </div>
           </div>
         </section>

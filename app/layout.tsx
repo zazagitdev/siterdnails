@@ -1,15 +1,10 @@
-import type { Metadata } from "next";import "@fontsource/cormorant-garamond/400.css";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/700.css";
-import "@fontsource/cormorant-garamond/500-italic.css";
-import "@fontsource/cormorant-garamond/600-italic.css";
-import "@fontsource/mulish/400.css";
-import "@fontsource/mulish/500.css";
-import "@fontsource/mulish/600.css";
-import "@fontsource/mulish/700.css";
-import "@fontsource/fraunces/500.css";
-import "aos/dist/aos.css";
+import type { Metadata } from "next";
+import "@fontsource/cormorant-garamond/latin-700.css";
+import "@fontsource/mulish/latin-400.css";
+import "@fontsource/mulish/latin-600.css";
+import "@fontsource/mulish/latin-700.css";
+import "@fontsource/fraunces/latin-500.css";
+import { landscape, portrait } from "./media";
 import "./globals.css";
 import ScrollAnimations from "./ScrollAnimations";
 
@@ -60,8 +55,8 @@ export const metadata: Metadata = {
     images: ["/og-preview.jpg"],
   },
   icons: {
-    icon: "/images/renata-dias-logo-transparent-2026.png",
-    shortcut: "/images/renata-dias-logo-transparent-2026.png",
+    icon: "/optimized/rd.png",
+    shortcut: "/optimized/rd.png",
   },
 };
 
@@ -73,6 +68,13 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        {[portrait, landscape].map(({ media, srcSet, sizes }) => (
+          <link key={media} rel="preload" as="image" type="image/webp" media={media}
+            imageSrcSet={srcSet} imageSizes={sizes} fetchPriority="high" />
+        ))}
+        <link rel="preload" href="/optimized/mulish-latin-500-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/optimized/cormorant-garamond-latin-500-normal.woff2" media={portrait.media} as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/optimized/cormorant-garamond-latin-600-normal.woff2" media={landscape.media} as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(() => {

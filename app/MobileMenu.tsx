@@ -128,10 +128,10 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
           onClick={navigateToSection}
         >
           <img
-            src="/images/renata-dias-logo-transparent-2026.png"
+            src="/optimized/rd.webp"
             alt=""
-            width="718"
-            height="497"
+            width="420"
+            height="291"
           />
         </a>
 

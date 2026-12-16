@@ -14,6 +14,14 @@ e mantém o WhatsApp como canal de contato.
 - `public/images/`: somente imagens utilizadas pela página.
 - `.openai/hosting.json`: identidade do projeto no Sites.
 
+## Imagens e fontes
+
+Os comandos de desenvolvimento e de build executam `scripts/prepare-media.mjs`.
+O script lê os originais de `public/images/` e as larguras de `app/media.json`,
+gera as imagens responsivas e copia as fontes da primeira tela para
+`public/optimized/`. Essa pasta é gerada localmente e não precisa entrar no Git.
+Para testar a versão da Vercel, execute `npm run build` e `npm start`.
+
 ## Validação
 
 - `npm run lint`: análise estática do código.
