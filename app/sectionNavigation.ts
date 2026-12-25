@@ -51,9 +51,19 @@ export function scrollToSection(hash: string) {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  if (prefersReducedMotion || Math.abs(distance) < 2) {
+  const finishAtDestination = () => {
     window.scrollTo({ top: destinationTop, left: 0, behavior: "auto" });
     finishSectionScroll();
+    // Keep keyboard navigation in the newly selected section.
+    if (!destination.hasAttribute("tabindex")) {
+      destination.setAttribute("tabindex", "-1");
+      destination.addEventListener("blur", () => destination.removeAttribute("tabindex"), { once: true });
+    }
+    destination.focus({ preventScroll: true });
+  };
+
+  if (prefersReducedMotion || Math.abs(distance) < 2) {
+    finishAtDestination();
     return true;
   }
 
@@ -61,6 +71,8 @@ export function scrollToSection(hash: string) {
   const interruptFromKeyboard = (event: KeyboardEvent) => {
     if (
       [
+        "Tab",
+        "Escape",
         "ArrowDown",
         "ArrowUp",
         "End",
@@ -106,8 +118,7 @@ export function scrollToSection(hash: string) {
       return;
     }
 
-    window.scrollTo({ top: destinationTop, left: 0, behavior: "auto" });
-    finishSectionScroll();
+    finishAtDestination();
   };
 
   animationFrame = window.requestAnimationFrame(animate);

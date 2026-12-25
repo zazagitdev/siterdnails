@@ -2921,3 +2921,51 @@ footer {
     transform: scale(1.24);
   }
 }
+
+/* Keyboard navigation, contrast and touch targets. */
+section[tabindex="-1"]:focus { outline: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rose-dark); outline-offset: 4px; }
+.mobile-menu.is-open :focus-visible, .final-cta :focus-visible { outline-color: var(--white); }
+.mobile-menu-note { color: rgba(255,255,255,.78); }
+.mobile-menu-kicker { color: rgba(255,255,255,.82); }
+.mobile-menu-toggle, .mobile-menu .mobile-menu-toggle { width: 44px; height: 44px; }
+.mobile-menu .mobile-menu-icon { width: 22px; }
+.mobile-menu { top: calc((var(--mobile-header-height) - 44px) / 2); }
+.hero-schedule-button .icon,.mobile-hero-booking .icon { width: 20px; height: 20px; }
+.hero-schedule-button,.mobile-hero-booking { gap: 10px; }
+.text-link, .service-card > a, .footer-grid .footer-contact-link { min-height: 44px; }
+.service-card > a {
+  align-self: flex-start;
+  border-radius: 100px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  padding: 9px 17px;
+  line-height: 1.35;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.service-card > a:focus-visible { border-color: var(--wine); }
+.service-card p, .faq-answer-inner p { font-size: .97rem; }
+.faq-question { font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.28; min-height: 70px; }
+.faq-answer-inner p { padding-right: 30px; }
+.faq-item { transition: border-color 220ms ease; }
+.faq-item:has([aria-expanded="true"]) { border-color: var(--rose); }
+html.mobile-menu-open .whatsapp-float { visibility: hidden; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .service-card > a:hover { background: var(--wine); border-color: var(--wine); color: white; }
+  .service-card > a:hover .icon { transform: none; }
+}
+.whatsapp-float.is-near-faq { visibility: hidden; pointer-events: none; opacity: 0; }
+@media (min-width: 960px) {
+  .whatsapp-float { transition: opacity 200ms ease, visibility 200ms, box-shadow 220ms ease, transform 220ms ease; }
+}
+@media (max-width: 959px) {
+  .mobile-menu-note,.mobile-menu-kicker { font-size: .76rem; }
+  .mobile-hero-signature { white-space: normal; }
+  .mobile-menu-links a { min-height: max(44px, 1.1em); }
+  .faq-grid { gap: 25px; }
+  .faq-answer-inner p { padding-right: 12px; }
+  .faq-question { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .whatsapp-float, [data-aos] { animation: none !important; }
+}

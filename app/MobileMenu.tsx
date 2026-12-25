@@ -40,6 +40,10 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
     const scrollbarWidth = window.innerWidth - root.clientWidth;
     root.style.setProperty("--menu-scrollbar", `${scrollbarWidth}px`);
     root.classList.add("mobile-menu-open");
+    const background = document.querySelectorAll<HTMLElement>(
+      "main:not([inert]), footer:not([inert]), .whatsapp-float:not([inert]), .site-header .brand:not([inert]), .skip-link:not([inert])",
+    );
+    background.forEach((element) => { element.inert = true; });
 
     if (navigationRef.current) navigationRef.current.scrollTop = 0;
     toggleRef.current?.focus({ preventScroll: true });
@@ -83,6 +87,7 @@ export default function MobileMenu({ bookingUrl }: MobileMenuProps) {
     return () => {
       document.removeEventListener("keydown", handleKeydown);
       desktop.removeEventListener("change", closeOnDesktop);
+      background.forEach((element) => { element.inert = false; });
       root.classList.remove("mobile-menu-open");
       root.style.removeProperty("--menu-scrollbar");
     };

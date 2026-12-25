@@ -19,9 +19,6 @@ export const metadata: Metadata = {
     "manicure Rio de Janeiro",
     "Renata Dias Nails",
   ],
-  other: {
-    "codex-preview": "development",
-  },
   alternates: {
     canonical: "/",
   },

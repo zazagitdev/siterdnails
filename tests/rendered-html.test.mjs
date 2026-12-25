@@ -1,28 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
+import { renderWorker } from "../scripts/test-worker.mjs";
 
-test("renders development preview metadata", async () => {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  const response = await worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+test("renders the site in the worker runtime without development metadata", async () => {
+  const response = await renderWorker();
 
   assert.equal(response.status, 200);
   assert.match(
@@ -34,9 +16,9 @@ test("renders development preview metadata", async () => {
     /\bno-store\b/i,
   );
 
-  const html = await response.text();
+  const html = response.html;
 
-  assert.match(html, developmentPreviewMeta);
+  assert.doesNotMatch(html, /name="codex-preview"/);
   assert.match(
     html,
     /<header(?=[^>]*\bclass=["'][^"']*\bsite-header\b[^"']*\bis-at-hero\b[^"']*["'])(?=[^>]*\bdata-scroll-state=["']hero-top["'])[^>]*>/i,

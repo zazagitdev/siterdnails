@@ -188,7 +188,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <SectionNavigation />
 
@@ -235,17 +235,17 @@ export default function Home() {
               </p>
               <div className="hero-actions">
                 <a className="button button-booking hero-schedule-button" href={BOOKING_URL} target="_blank" rel="noreferrer">
-                  <span>Agendar online</span>
+                  <Icon name="calendar-check" /><span>Agendar online</span>
                 </a>
               </div>
               <div className="hero-facts" aria-label="Informações de atendimento">
-                <span><Icon name="calendar-check" /> Quarta a sábado, 10h às 19h</span>
+                <span><Icon name="calendar-check" /> Quarta a sábado, 10h às 13h e 14h às 19h</span>
                 <span><Icon name="pin" /> {location.neighborhood}</span>
               </div>
             </div>
 
             <div className="hero-stage">
-              <div className="mobile-hero-identity">
+              <div className="mobile-hero-identity" role="heading" aria-level={1}>
                 <strong>Renata Dias</strong>
                 <span>NAILS MASTER</span>
               </div>
@@ -266,7 +266,7 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <span>Agendar online</span>
+                <Icon name="calendar-check" /><span>Agendar online</span>
               </a>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function Home() {
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
                   <a href={BOOKING_URL} target="_blank" rel="noreferrer" aria-label={`Agendar atendimento — ${service.title}`}>
-                    Agendar atendimento
+                    Agendar atendimento <Icon name="calendar-check" />
                   </a>
                 </article>
               ))}
@@ -433,7 +433,7 @@ export default function Home() {
                   title={`Localização da Renata Dias — ${location.street}, ${location.neighborhood}`}
                   src={`https://maps.google.com/maps?hl=pt-BR&q=${encodeURIComponent(location.mapQuery)}&z=18&t=m&output=embed`}
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
                 <a

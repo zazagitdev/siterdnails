@@ -43,3 +43,7 @@ next-env.d.ts
 
 # Generated from the original photos and local fonts during build
 /public/optimized/
+
+# Local Vite worker build metadata
+/.vinext/
+/.cloudflare/
